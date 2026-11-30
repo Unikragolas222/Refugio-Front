@@ -1,0 +1,18 @@
+<div class="grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-3">
+  @for (dog of dogs(); track dog._id) {
+    <div class="rounded-lg border border-gray-200 p-4 shadow-sm">
+      <h2 class="text-xl font-bold">{{ dog.name }}</h2>
+      <p class="text-gray-600">Raza: {{ dog.breed.name }}</p>
+      <p class="text-gray-600">Edad: {{ dog.age ?? 'Desconocida' }}</p>
+      <p class="text-gray-600">Veterinario: {{ dog.vet?.name ?? 'Sin asignar' }}</p>
+
+      @if (dog.adopted) {
+        <span class="mt-2 inline-block rounded bg-green-100 px-2 py-1 text-sm text-green-700">Adoptado</span>
+      } @else {
+        <span class="mt-2 inline-block rounded bg-blue-100 px-2 py-1 text-sm text-blue-700">Disponible</span>
+      }
+    </div>
+  } @empty {
+    <p class="text-gray-500">No hay perros todavía.</p>
+  }
+</div>
