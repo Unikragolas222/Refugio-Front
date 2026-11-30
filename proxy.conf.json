@@ -1,0 +1,6 @@
+{
+  "/dogs":   { "target": "http://localhost:3000" },
+  "/breeds": { "target": "http://localhost:3000" },
+  "/vets":   { "target": "http://localhost:3000" },
+  "/auth":   { "target": "http://localhost:3000" }
+}
