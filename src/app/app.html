@@ -1,2 +1,15 @@
-<h1 class="p-6 text-3xl font-bold">Refugio</h1>
+<header class="flex items-center justify-between p-6">
+  <h1 class="text-3xl font-bold">Refugio</h1>
+
+  @if (auth.loggedIn()) {
+    <button
+      type="button"
+      (click)="auth.logout()"
+      class="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+    >
+      Cerrar sesión
+    </button>
+  }
+</header>
+
 <app-dog-list />
