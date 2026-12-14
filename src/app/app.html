@@ -12,4 +12,8 @@
   }
 </header>
 
-<app-dog-list />
+@if (auth.loggedIn()) {
+  <app-dog-list />
+} @else {
+  <app-login />
+}
