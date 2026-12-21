@@ -6,23 +6,35 @@ import { tap } from 'rxjs';
   providedIn: 'root',
 })
 export class Auth {
+
   private http = inject(HttpClient);
+
   loggedIn = signal(false);
 
   login(email: string, password: string) {
     return this.http
-      .post<{ loggedIn: boolean }>('/auth/login', { email, password })
-      .pipe(tap(() => this.loggedIn.set(true)));
+      .post<{ loggedIn: boolean }>(
+        '/auth/login',
+        { email, password },
+        { withCredentials: true }
+      )
+      .pipe(
+        tap(() => this.loggedIn.set(true))
+      );
   }
 
   logout() {
-    this.http.post('/auth/logout', {}).subscribe({
+    this.http.post('/auth/logout', {}, {
+      withCredentials: true
+    }).subscribe({
       next: () => this.loggedIn.set(false),
     });
   }
 
   checkSession() {
-    this.http.get('/auth/profile').subscribe({
+    this.http.get('/auth/profile', {
+      withCredentials: true
+    }).subscribe({
       next: () => this.loggedIn.set(true),
       error: () => this.loggedIn.set(false),
     });

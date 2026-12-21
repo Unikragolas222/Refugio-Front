@@ -6,7 +6,6 @@ import { Auth } from '../../services/auth/auth';
   selector: 'app-login',
   imports: [FormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.css',
 })
 export class Login {
   private auth = inject(Auth);

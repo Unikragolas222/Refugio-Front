@@ -4,7 +4,7 @@
   @if (auth.loggedIn()) {
     <button
       type="button"
-      (click)="auth.logout()"
+      (click)="logout()"
       class="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
     >
       Cerrar sesión
@@ -13,7 +13,7 @@
 </header>
 
 @if (auth.loggedIn()) {
-  <app-dog-list />
+  <app-dogs />
 } @else {
   <app-login />
 }

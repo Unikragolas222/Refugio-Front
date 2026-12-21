@@ -1,6 +1,22 @@
 {
-  "/dogs":   { "target": "http://localhost:3000" },
-  "/breeds": { "target": "http://localhost:3000" },
-  "/vets":   { "target": "http://localhost:3000" },
-  "/auth":   { "target": "http://localhost:3000" }
+  "/dogs": {
+    "target": "https://refugio-back-knid.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/breeds": {
+    "target": "https://refugio-back-knid.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/vets": {
+    "target": "https://refugio-back-knid.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/auth": {
+    "target": "https://refugio-back-knid.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  }
 }
