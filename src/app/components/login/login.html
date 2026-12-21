@@ -1,7 +1,36 @@
 <div class="mx-auto mt-10 max-w-md rounded-lg border border-gray-200 p-6 shadow-sm">
-  <h2 class="mb-4 text-2xl font-bold">Iniciar sesión</h2>
+  <h2 class="mb-4 text-2xl font-bold">
+    {{ isRegister() ? 'Crear cuenta' : 'Iniciar sesión' }}
+  </h2>
 
   <form (ngSubmit)="onSubmit()" class="space-y-4">
+    @if (isRegister()) {
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700">Nombre</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          [(ngModel)]="name"
+          class="mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="specialty" class="block text-sm font-medium text-gray-700">
+          Especialidad (opcional)
+        </label>
+        <input
+          id="specialty"
+          name="specialty"
+          type="text"
+          [(ngModel)]="specialty"
+          class="mt-1 w-full rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </div>
+    }
+
     <div>
       <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
       <input
@@ -35,7 +64,19 @@
       [disabled]="loading()"
       class="w-full rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
     >
-      {{ loading() ? 'Entrando...' : 'Entrar' }}
+      {{
+        loading()
+          ? (isRegister() ? 'Creando cuenta...' : 'Entrando...')
+          : (isRegister() ? 'Crear cuenta' : 'Entrar')
+      }}
     </button>
   </form>
+
+  <button
+    type="button"
+    (click)="toggleMode()"
+    class="mt-4 w-full text-sm text-blue-600 hover:underline"
+  >
+    {{ isRegister() ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Crear cuenta' }}
+  </button>
 </div>

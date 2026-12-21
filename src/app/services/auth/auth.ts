@@ -1,7 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { tap } from 'rxjs';
-
+import { tap, switchMap } from 'rxjs';
+export interface RegisterData {
+  name: string;
+  email: string;
+  password: string;
+  specialty?: string;
+}
 @Injectable({
   providedIn: 'root',
 })
@@ -22,7 +27,13 @@ export class Auth {
         tap(() => this.loggedIn.set(true))
       );
   }
-
+    register(data: RegisterData) {
+    return this.http
+      .post<{ id: string }>('/auth/register', data, {
+        withCredentials: true,
+      })
+      .pipe(switchMap(() => this.login(data.email, data.password)));
+  }
   logout() {
     this.http.post('/auth/logout', {}, {
       withCredentials: true
